@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --border: #2a2a3a;
+    --text: #d0d0d0;
+    --text-dim: #707080;
+    --accent: #f0f0f0;
+    --gold: #ffd700;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+#scene-container {
+    flex: 1;
+    position: relative;
+    background: var(--bg);
+}
+
+#three-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#hero-labels {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.hero-label {
+    position: absolute;
+    color: var(--accent);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-shadow: 0 0 12px rgba(0,0,0,0.9);
+    transform: translate(-50%, -50%);
+    text-align: center;
+    letter-spacing: 0.06em;
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 8px;
+    background: rgba(10,10,15,0.6);
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+.hero-label:hover {
+    border-color: var(--accent);
+}
+
+#control-panel {
+    background: var(--surface);
+    border-top: 1.5px solid var(--border);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    z-index: 20;
+}
+
+.panel-title {
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-right: auto;
+}
+
+.panel-heroes {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+}
+
+.panel-heroes span:last-child {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.ctrl-btn {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: #1a1a28;
+}
+
+.ctrl-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.battle-btn:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+    animation: battlePulse 1.5s ease-in-out infinite;
+}
+
+.reset-btn {
+    border-color: transparent;
+    color: var(--text-dim);
+    font-size: 0.85rem;
+}
+
+#scanner-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.95);
+    z-index: 100;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#scanner-overlay.active {
+    display: flex;
+}
+
+.scanner-container {
+    position: relative;
+    width: 85%;
+    max-width: 450px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+#scanner-video {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 20px;
+    border: 2px solid var(--border);
+    object-fit: cover;
+}
+
+.scanner-frame {
+    position: absolute;
+    top: 12%;
+    left: 12%;
+    width: 76%;
+    height: 76%;
+    border: 3px solid var(--accent);
+    border-radius: 16px;
+    box-shadow: 0 0 0 9999px rgba(0,0,0,0.6);
+    pointer-events: none;
+}
+
+.scanner-hint {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    text-align: center;
+}
+
+.battle-result-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+}
+
+.battle-result-overlay.active {
+    display: flex;
+}
+
+.battle-result-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 24px;
+    padding: 30px 40px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 400px;
+    width: 85%;
+}
+
+.battle-result-card h2 {
+    color: var(--gold);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+}
+
+.battle-result-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+@keyframes battlePulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+    50% { box-shadow: 0 0 30px rgba(255,215,0,0.2); }
+}

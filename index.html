@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Арена героев</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <!-- 3D сцена -->
+    <div id="scene-container">
+        <canvas id="three-canvas"></canvas>
+        <div id="hero-labels"></div>
+    </div>
+
+    <!-- Панель управления -->
+    <div id="control-panel">
+        <span class="panel-title">АРЕНА ГЕРОЕВ</span>
+        <div class="panel-heroes">
+            <span>Герои:</span>
+            <span id="hero-count">0/3</span>
+        </div>
+        <button id="btn-scan" class="ctrl-btn">📷 Сканировать</button>
+        <button id="btn-battle" class="ctrl-btn battle-btn" disabled>⚔️ БИТВА</button>
+        <button id="btn-reset" class="ctrl-btn reset-btn">↺ Новая битва</button>
+    </div>
+
+    <!-- Оверлей сканера -->
+    <div id="scanner-overlay">
+        <div class="scanner-container">
+            <video id="scanner-video" autoplay playsinline></video>
+            <div class="scanner-frame"></div>
+            <p class="scanner-hint">Наведите камеру на QR-код героя</p>
+            <button id="btn-close-scanner" class="ctrl-btn">✕ Закрыть</button>
+        </div>
+    </div>
+
+    <!-- Оверлей результата битвы -->
+    <div id="battle-result" class="battle-result-overlay">
+        <div class="battle-result-card">
+            <h2 id="battle-result-title"></h2>
+            <p id="battle-result-details"></p>
+            <button id="btn-close-result" class="ctrl-btn">Понятно</button>
+        </div>
+    </div>
+
+    <!-- Three.js -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./lib/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <!-- jsQR (для сканера) -->
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+
+    <script type="module" src="./scene.js"></script>
+    <script src="./scanner.js"></script>
+    <script type="module" src="./app.js"></script>
+</body>
+</html>
